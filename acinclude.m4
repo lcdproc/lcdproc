@@ -107,7 +107,7 @@ dnl				else
 			AC_CACHE_CHECK([for redrawwin() in curses], ac_cv_curses_redrawwin,
 			[oldlibs="$LIBS"
 			 LIBS="$LIBS $LIBCURSES"
-			 AC_TRY_LINK_FUNC(redrawwin, ac_cv_curses_redrawwin=yes, ac_cv_curses_redrawwin=no)
+			 AC_LINK_IFELSE([AC_LANG_CALL([],[redrawwin])],[ac_cv_curses_redrawwin=yes],[ac_cv_curses_redrawwin=no])
 			 LIBS="$oldlibs"
 			])
 			if test "$ac_cv_curses_redrawwin" = yes; then
@@ -117,7 +117,7 @@ dnl				else
 			AC_CACHE_CHECK([for wcolor_set() in curses], ac_cv_curses_wcolor_set,
 			[oldlibs="$LIBS"
 			 LIBS="$LIBS $LIBCURSES"
-			 AC_TRY_LINK_FUNC(wcolor_set, ac_cv_curses_wcolor_set=yes, ac_cv_curses_wcolor_set=no)
+			 AC_LINK_IFELSE([AC_LANG_CALL([],[wcolor_set])],[ac_cv_curses_wcolor_set=yes],[ac_cv_curses_wcolor_set=no])
 			 LIBS="$oldlibs"
 			])
 			if test "$ac_cv_curses_wcolor_set" = yes; then
@@ -636,7 +636,7 @@ dnl Curses test to check if we use _acs_char* or acs_map*
 dnl
 AC_DEFUN([AC_CURSES_ACS_ARRAY], [
 	AC_CACHE_CHECK([for acs_map in curses.h], ac_cv_curses_acs_map,
-	[AC_TRY_COMPILE([#include <curses.h>], [ char map = acs_map['p'] ], ac_cv_curses_acs_map=yes, ac_cv_curses_acs_map=no)])
+	[AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[#include <curses.h>]], [[char map = acs_map['p']]])], [ac_cv_curses_acs_map=yes], [ac_cv_curses_acs_map=no])])
 
 	if test "$ac_cv_curses_acs_map" = yes
 	then
@@ -644,7 +644,7 @@ AC_DEFUN([AC_CURSES_ACS_ARRAY], [
 	else
 
 		AC_CACHE_CHECK([for _acs_char in curses.h], ac_cv_curses__acs_char,
-		[AC_TRY_COMPILE([#include <curses.h>], [ char map = _acs_char['p'] ], ac_cv_curses__acs_char=yes, ac_cv_curses__acs_char=no)])
+		[AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[#include <curses.h>]], [[char map = _acs_char['p']]])], [ac_cv_curses__acs_char=yes], [ac_cv_curses__acs_char=no])])
 
 		if test "$ac_cv_curses__acs_char" = yes
 		then
@@ -692,7 +692,7 @@ AC_DEFUN([AC_GET_FS_INFO], [
       # DEC Alpha running OSF/1
       AC_MSG_CHECKING([for 3-argument statfs function (DEC OSF/1)])
       AC_CACHE_VAL(fu_cv_sys_stat_statfs3_osf1,
-      [AC_TRY_RUN([
+      [AC_RUN_IFELSE([AC_LANG_SOURCE([[
 #include <sys/param.h>
 #include <sys/types.h>
 #include <sys/mount.h>
@@ -701,7 +701,7 @@ AC_DEFUN([AC_GET_FS_INFO], [
         struct statfs fsd;
         fsd.f_fsize = 0;
         exit (statfs (".", &fsd, sizeof (struct statfs)));
-      }],
+      }]])],
       fu_cv_sys_stat_statfs3_osf1=yes,
       fu_cv_sys_stat_statfs3_osf1=no,
       fu_cv_sys_stat_statfs3_osf1=no)])
@@ -716,7 +716,7 @@ AC_DEFUN([AC_GET_FS_INFO], [
     # AIX
       AC_MSG_CHECKING([for two-argument statfs with statfs.bsize member (AIX, 4.3BSD)])
       AC_CACHE_VAL(fu_cv_sys_stat_statfs2_bsize,
-      [AC_TRY_RUN([
+      [AC_RUN_IFELSE([AC_LANG_SOURCE([[
 #ifdef HAVE_SYS_PARAM_H
 #include <sys/param.h>
 #endif
@@ -731,7 +731,7 @@ AC_DEFUN([AC_GET_FS_INFO], [
       struct statfs fsd;
       fsd.f_bsize = 0;
       exit (statfs (".", &fsd));
-      }],
+      }]])],
       fu_cv_sys_stat_statfs2_bsize=yes,
       fu_cv_sys_stat_statfs2_bsize=no,
       fu_cv_sys_stat_statfs2_bsize=no)])
@@ -746,13 +746,13 @@ AC_DEFUN([AC_GET_FS_INFO], [
     # SVR3
       AC_MSG_CHECKING([for four-argument statfs (AIX-3.2.5, SVR3)])
       AC_CACHE_VAL(fu_cv_sys_stat_statfs4,
-      [AC_TRY_RUN([#include <sys/types.h>
+      [AC_RUN_IFELSE([AC_LANG_SOURCE([[#include <sys/types.h>
 #include <sys/statfs.h>
       main ()
       {
       struct statfs fsd;
       exit (statfs (".", &fsd, sizeof fsd, 0));
-      }],
+      }]])],
         fu_cv_sys_stat_statfs4=yes,
         fu_cv_sys_stat_statfs4=no,
         fu_cv_sys_stat_statfs4=no)])
@@ -767,7 +767,7 @@ AC_DEFUN([AC_GET_FS_INFO], [
       AC_MSG_CHECKING([for two-argument statfs with statfs.fsize dnl
     member (4.4BSD and NetBSD)])
       AC_CACHE_VAL(fu_cv_sys_stat_statfs2_fsize,
-      [AC_TRY_RUN([#include <sys/types.h>
+      [AC_RUN_IFELSE([AC_LANG_SOURCE([[#include <sys/types.h>
 #ifdef HAVE_SYS_PARAM_H
 #include <sys/param.h>
 #endif
@@ -779,7 +779,7 @@ AC_DEFUN([AC_GET_FS_INFO], [
       struct statfs fsd;
       fsd.f_fsize = 0;
       exit (statfs (".", &fsd));
-      }],
+      }]])],
       fu_cv_sys_stat_statfs2_fsize=yes,
       fu_cv_sys_stat_statfs2_fsize=no,
       fu_cv_sys_stat_statfs2_fsize=no)])
@@ -794,7 +794,7 @@ AC_DEFUN([AC_GET_FS_INFO], [
       # Ultrix
       AC_MSG_CHECKING([for two-argument statfs with struct fs_data (Ultrix)])
       AC_CACHE_VAL(fu_cv_sys_stat_fs_data,
-      [AC_TRY_RUN([
+      [AC_RUN_IFELSE([AC_LANG_SOURCE([[
 #include <sys/types.h>
 #ifdef HAVE_SYS_PARAM_H
 #include <sys/param.h>
@@ -811,7 +811,7 @@ AC_DEFUN([AC_GET_FS_INFO], [
       /* Ultrix's statfs returns 1 for success,
          0 for not mounted, -1 for failure.  */
       exit (statfs (".", &fsd) != 1);
-      }],
+      }]])],
       fu_cv_sys_stat_fs_data=yes,
       fu_cv_sys_stat_fs_data=no,
       fu_cv_sys_stat_fs_data=no)])
@@ -840,14 +840,16 @@ dnl http://ac-archive.sourceforge.net/Miscellaneous/etr_sysv_ipc.html
 AC_DEFUN([ETR_SYSV_IPC],
 [
 AC_CACHE_CHECK([for System V IPC headers], ac_cv_sysv_ipc, [
-        AC_TRY_COMPILE(
-                [
-                        #include <sys/types.h>
+        AC_COMPILE_IFELSE(
+                [AC_LANG_PROGRAM(
+                        [[#include <sys/types.h>
                         #include <sys/ipc.h>
                         #include <sys/msg.h>
                         #include <sys/sem.h>
-                        #include <sys/shm.h>
-                ],, ac_cv_sysv_ipc=yes, ac_cv_sysv_ipc=no)
+                        #include <sys/shm.h>]],
+                        [])],
+                [ac_cv_sysv_ipc=yes],
+                [ac_cv_sysv_ipc=no])
 ])
 
         if test x"$ac_cv_sysv_ipc" = "xyes"
@@ -870,15 +872,14 @@ dnl http://ac-archive.sourceforge.net/Miscellaneous/etr_struct_semun.html
 AC_DEFUN([ETR_UNION_SEMUN],
 [
 AC_CACHE_CHECK([for union semun], ac_cv_union_semun, [
-        AC_TRY_COMPILE(
-                [
-                        #include <sys/types.h>
+        AC_COMPILE_IFELSE(
+                [AC_LANG_PROGRAM(
+                        [[#include <sys/types.h>
                         #include <sys/ipc.h>
-                        #include <sys/sem.h>
-                ],
-                [ union semun s ],
-                ac_cv_union_semun=yes,
-                ac_cv_union_semun=no)
+                        #include <sys/sem.h>]],
+                        [[union semun s]])],
+                [ac_cv_union_semun=yes],
+                [ac_cv_union_semun=no])
 ])
 
         if test x"$ac_cv_union_semun" = "xyes"
@@ -1010,19 +1011,16 @@ AS_VAR_PUSHDEF([FLAGS],[CFLAGS])dnl
 AS_VAR_PUSHDEF([VAR],[ax_cv_cflags_gcc_option_$2])dnl
 AC_CACHE_CHECK([m4_ifval($1,$1,FLAGS) for gcc m4_ifval($2,$2,-option)],
 VAR,[AS_VAR_SET([VAR],["no, unknown"])
- AC_LANG_SAVE
- AC_LANG_C
  ac_save_[]FLAGS="$[]FLAGS"
 for ac_arg dnl
 in "-pedantic -Werror % m4_ifval($2,$2,-option)"  dnl   GCC
    "-pedantic % m4_ifval($2,$2,-option) %% no, obsolete"  dnl new GCC
    #
 do FLAGS="$ac_save_[]FLAGS "`echo $ac_arg | sed -e 's,%%.*,,' -e 's,%,,'`
-   AC_TRY_COMPILE([],[return 0;],
+   AC_COMPILE_IFELSE([AC_LANG_PROGRAM([],[return 0;])],
    [AS_VAR_SET([VAR],[`echo $ac_arg | sed -e 's,.*% *,,'`]); break])
 done
  FLAGS="$ac_save_[]FLAGS"
- AC_LANG_RESTORE
 ])
 m4_ifdef([AS_VAR_COPY],[AS_VAR_COPY([var],[VAR])],[var=AS_VAR_GET([VAR])])
 case ".$var" in
@@ -1047,19 +1045,16 @@ AS_VAR_PUSHDEF([FLAGS],[CXXFLAGS])dnl
 AS_VAR_PUSHDEF([VAR],[ax_cv_cxxflags_gcc_option_$2])dnl
 AC_CACHE_CHECK([m4_ifval($1,$1,FLAGS) for gcc m4_ifval($2,$2,-option)],
 VAR,[AS_VAR_SET([VAR],["no, unknown"])
- AC_LANG_SAVE
- AC_LANG_CPLUSPLUS
  ac_save_[]FLAGS="$[]FLAGS"
 for ac_arg dnl
 in "-pedantic -Werror % m4_ifval($2,$2,-option)"  dnl   GCC
    "-pedantic % m4_ifval($2,$2,-option) %% no, obsolete"  dnl new GCC
    #
 do FLAGS="$ac_save_[]FLAGS "`echo $ac_arg | sed -e 's,%%.*,,' -e 's,%,,'`
-   AC_TRY_COMPILE([],[return 0;],
+   AC_COMPILE_IFELSE([AC_LANG_PROGRAM([],[return 0;])],
    [AS_VAR_SET([VAR],[`echo $ac_arg | sed -e 's,.*% *,,'`]); break])
 done
  FLAGS="$ac_save_[]FLAGS"
- AC_LANG_RESTORE
 ])
 m4_ifdef([AS_VAR_COPY],[AS_VAR_COPY([var],[VAR])],[var=AS_VAR_GET([VAR])])
 case ".$var" in
@@ -1083,19 +1078,16 @@ AS_VAR_PUSHDEF([FLAGS],[CFLAGS])dnl
 AS_VAR_PUSHDEF([VAR],[ax_cv_cflags_gcc_option_$1])dnl
 AC_CACHE_CHECK([m4_ifval($2,$2,FLAGS) for gcc m4_ifval($1,$1,-option)],
 VAR,[AS_VAR_SET([VAR],["no, unknown"])
- AC_LANG_SAVE
- AC_LANG_C
  ac_save_[]FLAGS="$[]FLAGS"
 for ac_arg dnl
 in "-pedantic -Werror % m4_ifval($1,$1,-option)"  dnl   GCC
    "-pedantic % m4_ifval($1,$1,-option) %% no, obsolete"  dnl new GCC
    #
 do FLAGS="$ac_save_[]FLAGS "`echo $ac_arg | sed -e 's,%%.*,,' -e 's,%,,'`
-   AC_TRY_COMPILE([],[return 0;],
+   AC_COMPILE_IFELSE([AC_LANG_PROGRAM([],[return 0;])],
    [AS_VAR_SET([VAR],[`echo $ac_arg | sed -e 's,.*% *,,'`]); break])
 done
  FLAGS="$ac_save_[]FLAGS"
- AC_LANG_RESTORE
 ])
 m4_ifdef([AS_VAR_COPY],[AS_VAR_COPY([var],[VAR])],[var=AS_VAR_GET([VAR])])
 case ".$var" in
@@ -1120,19 +1112,16 @@ AS_VAR_PUSHDEF([FLAGS],[CXXFLAGS])dnl
 AS_VAR_PUSHDEF([VAR],[ax_cv_cxxflags_gcc_option_$1])dnl
 AC_CACHE_CHECK([m4_ifval($2,$2,FLAGS) for gcc m4_ifval($1,$1,-option)],
 VAR,[AS_VAR_SET([VAR],["no, unknown"])
- AC_LANG_SAVE
- AC_LANG_CPLUSPLUS
  ac_save_[]FLAGS="$[]FLAGS"
 for ac_arg dnl
 in "-pedantic -Werror % m4_ifval($1,$1,-option)"  dnl   GCC
    "-pedantic % m4_ifval($1,$1,-option) %% no, obsolete"  dnl new GCC
    #
 do FLAGS="$ac_save_[]FLAGS "`echo $ac_arg | sed -e 's,%%.*,,' -e 's,%,,'`
-   AC_TRY_COMPILE([],[return 0;],
+   AC_COMPILE_IFELSE([AC_LANG_PROGRAM([],[return 0;])],
    [AS_VAR_SET([VAR],[`echo $ac_arg | sed -e 's,.*% *,,'`]); break])
 done
  FLAGS="$ac_save_[]FLAGS"
- AC_LANG_RESTORE
 ])
 m4_ifdef([AS_VAR_COPY],[AS_VAR_COPY([var],[VAR])],[var=AS_VAR_GET([VAR])])
 case ".$var" in
@@ -1160,10 +1149,10 @@ dnl Check if system has SA_RESTART defined. Copied from GNUs make configure.
 dnl
 AC_DEFUN([LCD_SA_RESTART], [
 AC_CACHE_CHECK([for SA_RESTART], lcd_cv_sa_restart, [
-  AC_TRY_COMPILE([#include <signal.h>],
-      [return SA_RESTART;],
-      lcd_cv_sa_restart=yes,
-      lcd_cv_sa_restart=no)])
+  AC_COMPILE_IFELSE(
+      [AC_LANG_PROGRAM([[#include <signal.h>]], [[return SA_RESTART;]])],
+      [lcd_cv_sa_restart=yes],
+      [lcd_cv_sa_restart=no])])
 if test "$lcd_cv_sa_restart" != no; then
   AC_DEFINE([HAVE_SA_RESTART], [1],
      [Define to 1 if <signal.h> defines the SA_RESTART constant.])

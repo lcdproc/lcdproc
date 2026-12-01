@@ -14,10 +14,6 @@ mkinstalldirs
 stamp-h1
 .aclocal-*
 
-# GNU config scripts (typically downloaded by autoreconf)
-config.guess
-config.sub
-
 # Build artifacts
 *.o
 *.a

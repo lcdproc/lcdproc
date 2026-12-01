@@ -1,10 +1,8 @@
 ## Process this file with automake to produce Makefile.in
 
-## set automake strictness to 'foreign'
-AUTOMAKE_OPTIONS = foreign
 SUBDIRS = shared clients server docs scripts
 sysconf_DATA = LCDd.conf
-EXTRA_DIST = $(sysconf_DATA) CREDITS.md contrib
+EXTRA_DIST = $(sysconf_DATA) CREDITS.md contrib autogen.sh
 AM_CFLAGS =
 CLEANFILES = compile_commands.json
 

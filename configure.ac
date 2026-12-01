@@ -1,9 +1,9 @@
 # -*- mode: m4; -*-
-dnl Process this file with autoconf 2.61 (or higher) to produce a configure script.
-AC_PREREQ(2.61)
-AC_INIT([lcdproc], [0.5dev], [https://github.com/lcdproc/lcdproc/issues/])
+dnl Process this file with autoconf 2.72 (or higher) to produce a configure script.
+AC_PREREQ([2.72])
+AC_INIT([lcdproc],[0.5dev],[https://github.com/lcdproc/lcdproc/issues/])
 AC_CONFIG_SRCDIR([clients/lcdproc/batt.c])
-AM_INIT_AUTOMAKE
+AM_INIT_AUTOMAKE([foreign subdir-objects dist-xz])
 
 AC_CONFIG_HEADERS(config.h)
 
@@ -69,7 +69,6 @@ fi
 
 dnl Checks for programs used in building
 AC_PROG_CC
-AC_PROG_CC_STDC
 AC_PROG_CPP
 AC_PROG_INSTALL
 AC_PROG_RANLIB
@@ -181,7 +180,6 @@ fi
 
 dnl Checks for header files.
 AC_HEADER_DIRENT
-AC_HEADER_STDC
 AC_CHECK_HEADERS(fcntl.h sys/ioctl.h sys/time.h unistd.h sys/io.h errno.h)
 AC_CHECK_HEADERS(limits.h kvm.h sys/param.h sys/dkstat.h stdbool.h)
 dnl apm(4) battery status, not on every OpenBSD platform
@@ -212,13 +210,12 @@ dnl Checks for typedefs, structures, and compiler characteristics.
 AC_C_CONST
 AC_C_INLINE
 AC_TYPE_SIZE_T
-AC_HEADER_TIME
+AC_CHECK_HEADERS_ONCE([sys/time.h])
+
 AC_STRUCT_TM
 AC_TYPE_UID_T
 
 dnl Checks for library functions.
-AC_PROG_GCC_TRADITIONAL
-AC_TYPE_SIGNAL
 AC_CHECK_FUNCS(select socket strdup strerror strtol uname cfmakeraw snprintf)
 
 dnl Many people on non-GNU/Linux systems don't have getopt
