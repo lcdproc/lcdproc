@@ -105,7 +105,7 @@ typedef struct IOWarrior_private_data {
   int brightness;
   int backlight;
 
-  char info[255];
+  char info[(3 * (LCD_MAX_WIDTH + 1)) + 64];
 } PrivateData;
 
 

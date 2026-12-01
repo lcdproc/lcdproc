@@ -143,7 +143,12 @@ void lib_hidraw_send_output_report(struct lib_hidraw_handle *handle,
 		handle->fd = lib_hidraw_find_device(handle->ids);
 		if (handle->fd != -1) {
 			report(RPT_WARNING, "Successfully re-opened hidraw device");
-			write(handle->fd, data, count);
+			ssize_t w = write(handle->fd, data, count);
+			if (w != count) {
+				report(RPT_WARNING, "Hidraw device write failed");
+				close(handle->fd);
+				handle->fd = -1;
+			}
 		}
 	}
 }

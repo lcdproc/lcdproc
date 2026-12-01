@@ -457,8 +457,13 @@ MODULE_EXPORT const char * g15_get_key (Driver *drvthis)
 		toread = 1;
 	  }
 
-	if (toread >= 1)
-	  read(p->g15screen_fd, &key_state, sizeof(key_state));
+	if (toread >= 1) {
+	  ssize_t len = read(p->g15screen_fd, &key_state, sizeof(key_state));
+	  if (len <= 0) {
+	    report(RPT_INFO, "%s: Error reading from g15daemon", drvthis->name);
+	    return NULL;
+	  }
+	}
 	else
 	  return NULL;
 

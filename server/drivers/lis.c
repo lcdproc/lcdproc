@@ -1384,7 +1384,7 @@ lis_set_char(Driver *drvthis, int n, unsigned char *dat)
 	if (dat == NULL)
 		return;
 
-	for (row = 0; row < p->cellheight; row++) {
+	for (row = 0; row < (int)sizeof(p->cc[0].cache); row++) {
 		int letter = 0;
 
 		if (p->lastline || (row < p->cellheight - 1))

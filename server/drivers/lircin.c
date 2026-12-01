@@ -128,7 +128,7 @@ lircin_init (Driver *drvthis)
 	}
 
 	/* Get program identifier "prog=..." to be used */
-	strncpy(s, drvthis->config_get_string(drvthis->name, "Prog", 0, LIRCIN_DEF_PROG), sizeof(s));
+	snprintf(s, sizeof(s), "%s", drvthis->config_get_string(drvthis->name, "Prog", 0, LIRCIN_DEF_PROG));
 
 	p->prog = malloc(strlen(s) + 1);
 	if (p->prog == NULL) {

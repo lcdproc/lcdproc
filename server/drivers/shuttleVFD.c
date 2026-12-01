@@ -279,19 +279,19 @@ MODULE_EXPORT void shuttleVFD_flush(Driver *drvthis)
     // write framebuf[0-6]
     memset(packet, '\0', SHUTTLE_VFD_PACKET_SIZE);
     packet[0] = 0x97;
-    strncpy(&packet[1], &p->framebuf[0], 7);
+    memcpy(&packet[1], &p->framebuf[0], 7);
     send_packet(drvthis, packet);
 
     // write framebuf[7-13]
     memset(packet, '\0', SHUTTLE_VFD_PACKET_SIZE);
     packet[0] = 0x97;
-    strncpy(&packet[1], &p->framebuf[7], 7);
+    memcpy(&packet[1], &p->framebuf[7], 7);
     send_packet(drvthis, packet);
 
     // write framebuf[14-20]
     memset(packet, '\0', SHUTTLE_VFD_PACKET_SIZE);
     packet[0] = 0x96;
-    strncpy(&packet[1], &p->framebuf[14], 6);
+    memcpy(&packet[1], &p->framebuf[14], 6);
     send_packet(drvthis, packet);
 
     strncpy(p->last_framebuf, p->framebuf, p->width * p->height);
