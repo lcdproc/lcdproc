@@ -38,7 +38,17 @@
 #include <sys/un.h>
 #include <lirc/lirc_client.h>
 
+/* The installed lirc config.h (pulled in by <lirc/lirc_client.h>) defines
+ * PACKAGE-related macros as "lirc"; undo those so that including our own
+ * config.h below doesn't redefine them. We only need API_VERSION. */
 #ifdef HAVE_CONFIG_H
+#  undef PACKAGE
+#  undef PACKAGE_NAME
+#  undef PACKAGE_BUGREPORT
+#  undef PACKAGE_STRING
+#  undef PACKAGE_TARNAME
+#  undef PACKAGE_VERSION
+#  undef VERSION
 #  include "config.h"
 #endif
 

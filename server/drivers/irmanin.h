@@ -1,4 +1,4 @@
-#ifndef LCD_IRMANIN__H
+#ifndef LCD_IRMANIN_H
 #define LCD_IRMANIN_H
 
 MODULE_EXPORT int irmanin_init (Driver *drvthis);

@@ -492,7 +492,7 @@ MODULE_EXPORT void g15_backlight(Driver *drvthis, int on)
 
 	p->backlight_state = on;
 
-	char msgbuf[256];
+	unsigned char msgbuf[256];
 
 	switch (on) {
 		case BACKLIGHT_ON:
